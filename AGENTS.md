@@ -149,11 +149,13 @@ When working on the project:
 - Do not broaden the scope without a clear reason.
 - Treat the repository as canonical: if a chat discussion proposes a change, update the repository documentation or code before treating that proposal as an established project decision.
 
-## 12. Ponytail engineering skill
+## 12. AI skill discovery and Ponytail engineering skill
 
-For coding, bug-fixing, refactoring, code-review, and engineering-choice tasks, use the adapted [Ponytail skill](skills/ponytail/SKILL.md) at the **full** level by default. It provides the project's practical guidance for choosing the smallest complete solution.
+AI agents must follow the repository's [AI agent skills guide](docs/AI_AGENT_SKILLS.md) and consult the [skills catalogue](skills/README.md) when starting a task. Read the complete `SKILL.md` for each relevant skill before applying it. Load only skills relevant to the task.
+
+For coding, bug-fixing, refactoring, code-review, and engineering-choice tasks, load the adapted [Ponytail skill](skills/ponytail/SKILL.md) at the **full** level by default. It provides practical guidance for choosing the smallest complete solution.
 
 - The skill supplements these instructions; it never overrides this file, an approved feature specification, security requirements, or an explicit human decision.
 - Its lite, full, and ultra levels adjust engineering challenge and explanation only. None can waive collaborative feature planning, specification approval, required tests, documentation, or human review.
 - Read the skill before applying it. Preserve the upstream attribution and licence notice in `skills/ponytail/NOTICE.md` when copying or redistributing the adaptation.
-
+- Do not claim that a tool automatically discovers skills unless that behaviour has been verified and recorded in `docs/AI_AGENT_SKILLS.md`.
