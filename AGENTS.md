@@ -85,7 +85,21 @@ Every feature must have its own detailed, version-controlled feature specificati
 
 A feature change is not complete until its code, relevant tests, and affected feature documentation have been updated together. If a feature is changed without its required documentation update, treat the work as incomplete.
 
-## 7. Implementation workflow
+## 7. AI code review against feature specifications
+
+AI-assisted code review tools, including GitHub Copilot when used, must treat the approved feature specification(s) as the behavioural acceptance criteria for the code under review.
+
+- Review the relevant feature specification before assessing the implementation. Do not review feature logic using code style or general best practices alone.
+- Compare the implementation with the specification step by step, including decision rules, state transitions, inputs, outputs, side effects, permissions, confirmations, safety constraints, error handling, retries, cancellation, and edge cases.
+- Identify behaviour that is missing, implemented differently, or added without being authorised by the specification.
+- Check whether tests cover the documented rules and important edge cases. Passing tests do not by themselves prove conformance if the tests fail to represent the specification.
+- Report findings with references to both the relevant specification section and the affected code location wherever possible.
+- Classify findings by severity and explain the user-visible or system-level consequence. Distinguish definite deviations from potential risks and questions requiring human judgement.
+- Do not silently resolve disagreements by changing the specification or code. Raise discrepancies for human review.
+- If the implementation intentionally needs to differ from the approved specification, the feature planning process must be revisited and the specification updated with human approval.
+- A clean AI review is not a guarantee of correctness. Human review remains responsible for product decisions and acceptance of consequential changes.
+
+## 8. Implementation workflow
 
 Before editing:
 1. Inspect the repository and its current branch/status where the tools permit.
@@ -110,7 +124,7 @@ After editing:
 - Report exactly what changed and which checks were run. Clearly state anything that could not be tested.
 - Never claim that a build, test, deployment, or repository write succeeded unless the tool confirms it.
 
-## 8. Documentation and decisions
+## 9. Documentation and decisions
 
 - Keep project documentation in this repository.
 - Update the README when user-facing project purpose, setup, or status changes.
@@ -118,7 +132,7 @@ After editing:
 - Keep roadmap items honest: distinguish implemented, in-progress, planned, and exploratory work.
 - Do not present a proposal or generated plan as an implemented feature.
 
-## 9. Contributions and AI-assisted work
+## 10. Contributions and AI-assisted work
 
 - Contributions, including AI-assisted contributions, are welcome.
 - AI-generated code must still be reviewed, understood, tested, and checked for security, correctness, maintainability, and licence compatibility.
@@ -126,7 +140,7 @@ After editing:
 - Respect the licences and terms of all code, assets, models, and dependencies.
 - Follow any contribution-specific guidance in the repository.
 
-## 10. Communication
+## 11. Communication
 
 When working on the project:
 - Be direct and explain technical trade-offs in plain language.
