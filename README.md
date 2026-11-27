@@ -26,6 +26,7 @@ These are project goals, not claims about features that already exist.
 4. **Ask before consequential actions.** Actions such as sending messages, deleting information, or making purchases should require explicit confirmation.
 5. **Privacy and security by design.** Minimise permissions and data collection, protect credentials, and explain how connected services are used.
 6. **Open to contributors.** Keep the project understandable, modular, and welcoming to people contributing manually or with AI assistance.
+7. **Document behaviour in detail.** Every feature has a detailed specification describing its logic at a micro level. Changes to feature logic must update the relevant specification alongside the code and tests.
 
 ## Initial technical direction
 
@@ -34,6 +35,14 @@ The current direction is a native Android application using **Kotlin** and **Jet
 This is an initial direction, not a completed technical implementation. Significant changes should be documented as the project develops.
 
 Wake-word detection and always-available listening need particular care: Android places restrictions on background microphone use, and battery behaviour can vary across devices. The project will investigate what is reliable and permitted rather than promise unrestricted always-on listening.
+
+## Feature documentation
+
+Feature specifications live in `docs/features/`. Each specification must explain the feature's detailed behaviour, including step-by-step logic, state transitions, decision rules, inputs and outputs, side effects, failure paths, edge cases, permissions, and acceptance criteria.
+
+Create the specification before implementing a feature. Whenever its logic changes, update the specification in the same change as the implementation and relevant tests. A feature change is incomplete if its documentation is out of date.
+
+Use [the feature specification template](docs/FEATURE_SPEC_TEMPLATE.md) and follow the mandatory rules in [AGENTS.md](AGENTS.md).
 
 ## Security notes
 
