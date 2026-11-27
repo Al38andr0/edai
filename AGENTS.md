@@ -6,7 +6,7 @@ These instructions apply to AI coding agents and automated contributors working 
 
 - This GitHub repository is the authoritative source of truth for the project's code, configuration, and documentation.
 - Chat history, plans, generated drafts, local copies, and external notes are not authoritative when they conflict with the repository.
-- Before making changes, inspect the repository state and read relevant documentation, especially this file and the README.
+- Before making changes, inspect the repository state and read relevant documentation, especially this file, the README, and any feature specifications related to the work.
 - Make agreed changes in the repository. Do not claim a change is part of the project until it has been committed here.
 - If a requirement is unclear or conflicts with existing decisions, explain the conflict and ask before making a consequential assumption.
 
@@ -27,6 +27,7 @@ Android is the initial target. Do not add other platforms unless the project dir
 - **Safe actions:** require explicit confirmation for consequential actions such as sending messages, deleting data, making purchases, or placing orders.
 - **Privacy by design:** minimise collection, storage, and sharing of personal data; explain relevant data flows.
 - **Open and maintainable:** favour modular, documented code that contributors can understand and extend.
+- **Logic must be reviewable:** every feature's intended behaviour must be documented at a detailed, micro-level so a reviewer can understand the logic without having to reverse-engineer the source code.
 
 ## 4. Technical direction
 
@@ -47,13 +48,35 @@ Android is the initial target. Do not add other platforms unless the project dir
 - Do not log message contents, credentials, tokens, or sensitive personal data by default.
 - Make external actions traceable to the user's request and permission.
 
-## 6. Implementation workflow
+## 6. Feature logic documentation — mandatory
+
+Every feature must have its own detailed, version-controlled feature specification in the repository. A high-level overview or a few paragraphs in the README is not sufficient.
+
+- Create the feature specification before implementing the feature. Agree and document the intended behaviour first; do not let implementation silently define product behaviour.
+- Use `docs/features/<feature-name>.md` for feature documents. Create the `docs/features/` directory if it does not exist.
+- Use `docs/FEATURE_SPEC_TEMPLATE.md` as the starting template.
+- Document logic at the micro level, not only the architecture or happy path. Describe the feature's individual steps, states, transitions, conditions, decision rules, inputs, outputs, side effects, failure paths, retries, timeouts, cancellation, and relevant edge cases.
+- Explicitly document permission checks, confirmation requirements, privacy/security behaviour, and what happens when dependencies or external services are unavailable.
+- Include concrete examples, decision tables, or pseudocode where they make the logic easier to inspect. Define ambiguous terms and assumptions.
+- Identify observable outcomes: what the user sees or hears, what is stored, and what external action (if any) occurs.
+- Link the specification to related features, interfaces, and tests where useful.
+- When implementation logic changes, update the corresponding feature document in the same change/commit. This is mandatory even when the change appears small.
+- If a change affects multiple features, update every affected feature specification. Do not hide cross-feature behaviour changes in a single unrelated document.
+- Keep specifications consistent with the implemented behaviour. Clearly label planned behaviour, implemented behaviour, and known limitations; never describe an unimplemented design as current behaviour.
+- Tests should verify the documented rules. When the specification changes, review whether tests need to change too.
+- Reviewers should be able to compare a proposed or implemented change against the feature document and understand what behaviour changed and why.
+- Do not invent details to make a specification appear complete. Mark unresolved questions and assumptions clearly, and resolve important ones before implementation.
+
+A feature change is not complete until its code, relevant tests, and affected feature documentation have been updated together. If a feature is changed without its required documentation update, treat the work as incomplete.
+
+## 7. Implementation workflow
 
 Before editing:
 1. Inspect the repository and its current branch/status where the tools permit.
-2. Read this file and the relevant project documentation.
+2. Read this file, the relevant feature specification(s), and other relevant project documentation.
 3. Identify the smallest coherent change that satisfies the request.
 4. Check whether existing patterns or dependencies should be reused.
+5. If this is a new feature, create and agree its detailed feature specification before implementing it.
 
 While editing:
 - Keep changes focused; avoid unrelated refactoring.
@@ -65,11 +88,13 @@ While editing:
 After editing:
 - Run the relevant tests, checks, and builds when the environment supports them.
 - Add tests for new behaviour and regression tests for bug fixes where practical.
+- Check that tests cover the important rules and edge cases in the feature specification.
 - Review the final diff for accidental changes, secrets, generated clutter, and inconsistencies.
+- Verify that every changed feature's specification accurately describes the resulting logic.
 - Report exactly what changed and which checks were run. Clearly state anything that could not be tested.
 - Never claim that a build, test, deployment, or repository write succeeded unless the tool confirms it.
 
-## 7. Documentation and decisions
+## 8. Documentation and decisions
 
 - Keep project documentation in this repository.
 - Update the README when user-facing project purpose, setup, or status changes.
@@ -77,7 +102,7 @@ After editing:
 - Keep roadmap items honest: distinguish implemented, in-progress, planned, and exploratory work.
 - Do not present a proposal or generated plan as an implemented feature.
 
-## 8. Contributions and AI-assisted work
+## 9. Contributions and AI-assisted work
 
 - Contributions, including AI-assisted contributions, are welcome.
 - AI-generated code must still be reviewed, understood, tested, and checked for security, correctness, maintainability, and licence compatibility.
@@ -85,7 +110,7 @@ After editing:
 - Respect the licences and terms of all code, assets, models, and dependencies.
 - Follow any contribution-specific guidance in the repository.
 
-## 9. Communication
+## 10. Communication
 
 When working on the project:
 - Be direct and explain technical trade-offs in plain language.
