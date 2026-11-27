@@ -148,3 +148,12 @@ When working on the project:
 - Ask one focused question when a decision materially affects architecture, security, cost, or user experience and cannot be safely inferred.
 - Do not broaden the scope without a clear reason.
 - Treat the repository as canonical: if a chat discussion proposes a change, update the repository documentation or code before treating that proposal as an established project decision.
+
+## 12. Ponytail engineering skill
+
+For coding, bug-fixing, refactoring, code-review, and engineering-choice tasks, use the adapted [Ponytail skill](skills/ponytail/SKILL.md) at the **full** level by default. It provides the project's practical guidance for choosing the smallest complete solution.
+
+- The skill supplements these instructions; it never overrides this file, an approved feature specification, security requirements, or an explicit human decision.
+- Its lite, full, and ultra levels adjust engineering challenge and explanation only. None can waive collaborative feature planning, specification approval, required tests, documentation, or human review.
+- Read the skill before applying it. Preserve the upstream attribution and licence notice in `skills/ponytail/NOTICE.md` when copying or redistributing the adaptation.
+
