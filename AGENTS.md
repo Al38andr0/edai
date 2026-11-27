@@ -48,14 +48,30 @@ Android is the initial target. Do not add other platforms unless the project dir
 - Do not log message contents, credentials, tokens, or sensitive personal data by default.
 - Make external actions traceable to the user's request and permission.
 
-## 6. Feature logic documentation — mandatory
+## 6. Human–AI feature planning and logic documentation — mandatory
+
+Every feature must go through deliberate, collaborative human–AI planning before implementation. The feature specification is the agreed outcome of that planning; it is not written afterwards to rationalise code that already exists.
+
+### Planning process
+
+1. **Understand the need.** Discuss the user problem, intended outcome, context, and why the feature is needed. Do not assume the first suggestion is a complete specification.
+2. **Explore the behaviour.** Work through user journeys, normal flows, alternative paths, interruptions, edge cases, failure modes, and recovery behaviour.
+3. **Challenge assumptions.** The AI agent should proactively identify ambiguities, technical constraints, risks, privacy implications, security concerns, and unexpected consequences. The human should be given understandable choices and trade-offs.
+4. **Make decisions together.** Ask focused questions when user intent or a consequential product decision is unclear. Do not silently turn guesses into requirements. Record unresolved questions explicitly.
+5. **Agree the detailed logic.** Break behaviour down into small, reviewable steps, conditions, decision rules, states, transitions, inputs, outputs, and side effects. Include what the feature must not do.
+6. **Write the specification.** Create or update the feature document from the agreed planning outcome. The human must have a meaningful opportunity to review and correct it.
+7. **Confirm readiness.** Do not begin implementation until the required behaviour is sufficiently understood and the specification has been reviewed and approved by the human. If some detail is intentionally deferred, mark it as unresolved and ensure it does not block safe implementation.
+8. **Implement against the specification.** Treat the approved document as the behavioural contract. If implementation reveals a necessary change, pause, discuss it, update the specification, and obtain agreement before proceeding with the changed behaviour.
+
+The human provides goals, priorities, preferences, and final product decisions. The AI contributes structured analysis, questions, alternatives, technical investigation, and precise documentation. Neither should silently make the other's decisions.
+
+### Mandatory feature documents
 
 Every feature must have its own detailed, version-controlled feature specification in the repository. A high-level overview or a few paragraphs in the README is not sufficient.
 
-- Create the feature specification before implementing the feature. Agree and document the intended behaviour first; do not let implementation silently define product behaviour.
 - Use `docs/features/<feature-name>.md` for feature documents. Create the `docs/features/` directory if it does not exist.
 - Use `docs/FEATURE_SPEC_TEMPLATE.md` as the starting template.
-- Document logic at the micro level, not only the architecture or happy path. Describe the feature's individual steps, states, transitions, conditions, decision rules, inputs, outputs, side effects, failure paths, retries, timeouts, cancellation, and relevant edge cases.
+- Document logic at the micro level, not only the architecture or happy path. Describe individual steps, states, transitions, conditions, decision rules, inputs, outputs, side effects, failure paths, retries, timeouts, cancellation, and relevant edge cases.
 - Explicitly document permission checks, confirmation requirements, privacy/security behaviour, and what happens when dependencies or external services are unavailable.
 - Include concrete examples, decision tables, or pseudocode where they make the logic easier to inspect. Define ambiguous terms and assumptions.
 - Identify observable outcomes: what the user sees or hears, what is stored, and what external action (if any) occurs.
@@ -76,7 +92,7 @@ Before editing:
 2. Read this file, the relevant feature specification(s), and other relevant project documentation.
 3. Identify the smallest coherent change that satisfies the request.
 4. Check whether existing patterns or dependencies should be reused.
-5. If this is a new feature, create and agree its detailed feature specification before implementing it.
+5. For a new feature, complete the human–AI planning process and obtain approval of its detailed specification before implementation.
 
 While editing:
 - Keep changes focused; avoid unrelated refactoring.
