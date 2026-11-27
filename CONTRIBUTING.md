@@ -113,9 +113,9 @@ Before introducing code, a library, model, dataset, or asset:
 - Record required attribution and licence notices.
 - Do not copy code or assets from sources whose licence or usage terms are unknown or incompatible.
 
-The adapted Ponytail skill includes its own upstream attribution and MIT licence notice in `skills/ponytail/NOTICE.md`.
+The project-owned contents of Everyday AI are licensed under **GNU General Public License v3.0 only (GPL-3.0-only)**. The complete terms are in the root [`LICENSE`](../LICENSE) file. Contributions intended for inclusion in the project should be submitted on that basis, and contributors must have the right to license their contributions under GPL-3.0-only.
 
-**Important:** The Everyday AI repository has not yet selected and added its own project licence. Until it does, do not assume that the repository's original contents are available for unrestricted reuse or redistribution. A project licence decision remains open.
+The adapted Ponytail skill includes its own upstream attribution and MIT licence notice in `skills/ponytail/NOTICE.md`. That separate notice remains applicable to the Ponytail material. Third-party dependencies, code, and assets may also carry separate licences; verify compatibility and preserve their notices.
 
 ## 8. Pull requests
 
@@ -147,7 +147,6 @@ Reviewers may request changes where code, tests, documentation, or behaviour do 
 
 This guide intentionally does not invent contribution mechanics that have not yet been agreed. The following details remain to be established as the repository and contributor community mature:
 
-- Project licence.
 - Issue templates and labels.
 - Branch naming and commit-message conventions.
 - Pull-request template and required review approvals.
