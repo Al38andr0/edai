@@ -55,9 +55,9 @@ Use [the feature specification template](docs/FEATURE_SPEC_TEMPLATE.md) and foll
 
 Contributions and discussion are welcome, including AI-assisted contributions. All contributions should be reviewed, understood, and tested, with attention to security, maintainability, and licence compatibility.
 
-Please read [AGENTS.md](AGENTS.md) for the working rules that apply to AI coding agents and automated contributors.
+Read the [contributor guide](CONTRIBUTING.md) for the human–AI planning, specification-first implementation, testing, security, and pull-request process. AI coding agents should also follow [AGENTS.md](AGENTS.md) and the [AI agent skills guide](docs/AI_AGENT_SKILLS.md).
 
-A project licence and detailed contribution process have not yet been selected. Until a licence is added, do not assume the repository's contents are available for unrestricted reuse.
+A project licence has not yet been selected or added. Until one is added, do not assume the repository's original contents are available for unrestricted reuse.
 
 ## Roadmap
 
