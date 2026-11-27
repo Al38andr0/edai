@@ -57,7 +57,11 @@ Contributions and discussion are welcome, including AI-assisted contributions. A
 
 Read the [contributor guide](CONTRIBUTING.md) for the human–AI planning, specification-first implementation, testing, security, and pull-request process. AI coding agents should also follow [AGENTS.md](AGENTS.md) and the [AI agent skills guide](docs/AI_AGENT_SKILLS.md).
 
-A project licence has not yet been selected or added. Until one is added, do not assume the repository's original contents are available for unrestricted reuse.
+## Licence
+
+The project-owned contents of Everyday AI are licensed under the **GNU General Public License v3.0 only (GPL-3.0-only)**. See the [LICENSE](LICENSE) file for the complete terms. When distributing a covered modified version, you must comply with GPL-3.0, including its applicable source-code and same-licence requirements. Commercial use is permitted under the licence; it does not permit distributing a covered modified version as proprietary software.
+
+Some third-party materials may have their own licences and notices. In particular, the adapted Ponytail skill in `skills/ponytail/` retains its separate upstream MIT licence and attribution in `skills/ponytail/NOTICE.md`. Those notices remain applicable to that material. Check individual files and dependency licences rather than assuming every item is relicensed by the root project licence.
 
 ## Roadmap
 
