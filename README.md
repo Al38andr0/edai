@@ -1,55 +1,63 @@
 # Everyday AI
 
-**An open-source, voice-first personal assistant for Android.**
+**An AI-powered, voice-first learning platform for any subject.**
 
-Everyday AI aims to make ChatGPT feel more like a capable, hands-free personal assistant: natural conversations, continuity between conversations, and useful actions through apps and services you choose to connect.
+Everyday AI is intended to help people learn through natural conversations with an AI tutor. Learners choose what they want to study, explore it through questions and deeper follow-ups, ask for explanations, and continue learning at their own pace.
 
-The project is intended to be practical and focused. It should work with the apps people already use rather than trying to replace them.
+The working repository name is `edai`. The final product name has not been decided.
 
-> **Project status:** Early planning. The repository currently contains project instructions; the Android application has not yet been implemented.
+> **Project status:** Product definition and early planning. The application has not yet been implemented. The requirements in [Product Requirements](docs/PRODUCT_REQUIREMENTS.md) record the decisions reached so far and identify open questions.
 
-## What we're aiming to build
+## Product direction
 
-- **Natural voice conversations** — speak naturally, interrupt, ask follow-up questions, and change topics without having to start over.
-- **Conversation continuity** — find and continue previous conversations when the required access and functionality are available.
-- **Useful app integrations** — connect to services such as music, audiobooks, email, calendars, and smart-home platforms where supported.
-- **Hands-free access** — investigate wake-word activation and background voice interaction within Android's platform and battery constraints.
-- **User-controlled actions** — let users decide which services are connected and what the assistant is allowed to do.
+- **Learn any subject.** The learner chooses the subject and scope. If a request is too broad, the tutor asks a small number of natural questions to clarify it.
+- **Voice-first, with text available.** Voice is the primary interaction mode; text is an alternative. Both modes should provide the same learning capabilities.
+- **Natural, interruptible tutoring.** Learners can ask follow-up questions, explore tangents, change language temporarily, and return to the learning thread without losing their place.
+- **Main question plus deeper follow-up.** Present a main question and its associated deeper follow-up. The learner can attempt the follow-up or ask for the answer and explanation.
+- **No silent question skipping.** Questions in the agreed learning scope must not be skipped merely because the system estimates that they are too easy or too difficult. Depth belongs in the follow-up, not in silently filtering the question sequence.
+- **Persistent learning progress.** Preserve question identity, attempts, feedback, revision needs, and the learner's place so that sessions can be paused and resumed.
+- **Personal learning, initially.** The initial account model is one individual learner. Teacher, parent, and group-management features are outside the initial scope.
 
-These are project goals, not claims about features that already exist.
+These are intended product behaviours, not claims about implemented functionality.
 
-## Principles
+## Core learning principles
 
-1. **Useful before complicated.** Focus on everyday assistant tasks instead of building a broad, unfocused AI platform.
-2. **Voice-first.** Make speaking and listening central to the experience.
-3. **Work with existing apps.** Prefer official APIs, supported SDKs, Android intents, and documented integration points.
-4. **Ask before consequential actions.** Actions such as sending messages, deleting information, or making purchases should require explicit confirmation.
-5. **Privacy and security by design.** Minimise permissions and data collection, protect credentials, and explain how connected services are used.
-6. **Open to contributors.** Keep the project understandable, modular, and welcoming to people contributing manually or with AI assistance.
-7. **Document behaviour in detail.** Every feature has a detailed specification describing its logic at a micro level. Changes to feature logic must update the relevant specification alongside the code and tests.
+1. **The learner sets the goal.** Do not require the learner to explain why they want to learn.
+2. **Clarify only when needed.** A broad topic may need refinement; a sufficiently specific request should proceed without unnecessary questions.
+3. **Teach, do not just test.** Explain concepts, give examples, answer questions, and support the learner in expressing ideas in their own words.
+4. **Keep the learning record authoritative.** Stable question IDs, question coverage, attempts, scores, and progress belong to application data—not to the AI model's conversational memory.
+5. **Do not confuse prompted knowledge with independent knowledge.** Record an initial answer separately from a later explanation or repeat answer after teaching.
+6. **Be transparent about uncertainty.** AI can be inaccurate, incomplete, or out of date. High-stakes topics may need additional safeguards.
+7. **Design for people of different ages.** The product is intended for children, teens, and adults; age-appropriate safeguards, privacy, and applicable consent requirements must be considered.
 
-## Initial technical direction
+## Interaction and language
 
-The current direction is a native Android application using **Kotlin** and **Jetpack Compose**. The architecture should keep conversation handling, voice, AI-provider access, permissions, action execution, and service integrations separate enough to evolve independently.
+The learner selects a preferred language. The tutor should recognise and respond to temporary language switches during a conversation without silently changing the saved preference. Actual language and voice support will depend on the selected AI and speech services.
 
-This is an initial direction, not a completed technical implementation. Significant changes should be documented as the project develops.
+A session has no predetermined time limit. Pausing is not completion: the learner's position and progress should be saved so they can resume later.
 
-Wake-word detection and always-available listening need particular care: Android places restrictions on background microphone use, and battery behaviour can vary across devices. The project will investigate what is reliable and permitted rather than promise unrestricted always-on listening.
+## Technical direction
 
-## Feature documentation
+The product's platform, application architecture, AI provider strategy, speech services, backend, and persistence technologies have not yet been selected. The architecture document records conceptual responsibilities and open decisions; it does not authorise implementation choices.
 
-Feature specifications live in `docs/features/`. Each specification must explain the feature's detailed behaviour, including step-by-step logic, state transitions, decision rules, inputs and outputs, side effects, failure paths, edge cases, permissions, and acceptance criteria.
+## Documentation and feature planning
 
-Create the specification before implementing a feature. Whenever its logic changes, update the specification in the same change as the implementation and relevant tests. A feature change is incomplete if its documentation is out of date.
+- [Product requirements](docs/PRODUCT_REQUIREMENTS.md) — agreed product decisions, constraints, and unresolved questions.
+- [Architecture](docs/ARCHITECTURE.md) — conceptual boundaries and technical decisions still to be made.
+- [Feature specification template](docs/FEATURE_SPEC_TEMPLATE.md) — required structure for detailed feature specifications.
+- [Agent instructions](AGENTS.md) — mandatory collaborative, specification-first workflow.
+- [AI agent skills guide](docs/AI_AGENT_SKILLS.md) — how agents select and load repository skills.
 
-Use [the feature specification template](docs/FEATURE_SPEC_TEMPLATE.md) and follow the mandatory rules in [AGENTS.md](AGENTS.md).
+Every feature must have a detailed specification in `docs/features/` before implementation. The specification must describe micro-level behaviour, states, decisions, data changes, failure paths, privacy and safety requirements, and testable acceptance criteria. A high-level product requirement is not a substitute for an approved feature specification.
 
-## Security notes
+## Security, privacy, and responsible learning
 
 - Never commit API keys, passwords, access tokens, signing keys, or other secrets.
-- Do not embed a shared private AI-provider API key in a publicly distributed app.
-- Use secure authentication and request only the permissions a feature needs.
-- Treat sending, deleting, purchasing, and other consequential actions as confirmation-required.
+- Do not embed a shared private AI-provider API key in a publicly distributed client application.
+- Minimise personal data collection and retention; document what is stored and what is sent to external services.
+- Design age-appropriate safeguards and applicable child privacy/consent requirements before offering the product to children.
+- Make clear that AI-generated teaching and assessments can be wrong. Do not present AI feedback as authoritative in high-stakes contexts without appropriate safeguards.
+- Treat learner records and voice data as sensitive; retention, deletion, export, and consent behaviour require explicit design.
 
 ## Contributing
 
@@ -65,16 +73,13 @@ Some third-party materials may have their own licences and notices. In particula
 
 ## Roadmap
 
-The broad intended sequence is:
+The next steps are product definition and feature planning, not implementation:
 
-1. Establish the Android project foundation and development workflow.
-2. Build the basic assistant conversation experience.
-3. Add voice input and spoken responses.
-4. Explore conversation history and resuming previous conversations.
-5. Investigate wake-word activation within Android's constraints.
-6. Add integrations incrementally, starting with well-supported and useful services.
-
-This is a high-level direction; implementation details and priorities will be refined in the repository as decisions are made.
+1. Review and refine the product requirements.
+2. Select and specify the initial learner journey and core learning workflow.
+3. Investigate platform, AI provider, voice, language, data, and safeguarding options against the agreed requirements.
+4. Approve detailed feature specifications before implementation begins.
+5. Establish the application foundation only after the relevant technical decisions are agreed.
 
 ## Repository status
 
