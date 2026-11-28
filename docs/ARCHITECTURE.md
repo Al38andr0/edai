@@ -269,9 +269,3 @@ Resolve these through focused research and human–AI planning, recording approv
 - Every implementation feature requires a detailed, approved specification under `docs/features/`.
 - Use [FEATURE_SPEC_TEMPLATE.md](FEATURE_SPEC_TEMPLATE.md) for each feature.
 - Update specifications whenever feature logic changes, and ensure tests verify the documented rules.
-
-## 9. Change history
-
-| Date | Change |
-|---|---|
-| 2026-11-28 | Replaced the former personal-assistant architecture direction with a conceptual learning-platform architecture. Platform and technology choices remain open. |
